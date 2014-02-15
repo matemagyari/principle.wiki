@@ -1,0 +1,173 @@
+Be aware, Just a draft! 
+
+# Introduction
+
+JPrinciple is a lightweight static code analyzer for Java/Scala projects in a form of a Maven plugin. It runs the analysis during the build process, logs the results and even breaks the build if the predefined allowed number of violations is exceeded, enforcing discipline on the developer and ensuring that the code quality never drops.
+
+JPrinciple can detect violations against OO principles, developer-imposed code-structuring rules, and exceeds of developer-defined thresholds of code quality metrics. JPrinciple currently supports the following
+* Onion Layering 
+* Acyclic Dependency Principle
+* Stable Abstractions Principle
+* Stable Dependencies Principle
+* boundaries of Vertical slices
+* measuring Average Component Dependency
+
+# Guards
+
+**Acyclic Dependency Principle**
+
+Cyclic dependencies yields entangled code bases that are difficult to maintain and extend. You can find in-depth material about it [here](http://stan4j.com/advanced/acyclic-dependencies-principle.html) or [here](http://www.objectmentor.com/resources/articles/granularity.pdf). JDepend, the well-known tool JPrinciple is largely based on, can detect some limited forms of cycles. It can only detect direct dependency cycles (not transitive ones), and can't detect cycles between larger blocks. Let me try to explain. Let's assume the following dependency chain
+
+org.sampleapp.app.client.GameListProvider ---> org.sampleapp.domain.game.GameRepository ---> org.sampleapp.domain.core.Event ---> org.sampleapp.app.impl.SomeAssembler
+
+There is no obvious dependency cycle between the packages in question here
+
+org.sampleapp.app.client
+org.sampleapp.domain.game
+org.sampleapp.domain.core
+org.sampleapp.app.impl
+
+, but on a coarser-grained level there actually is between org.sampleapp.app <----> org.sampleapp.domain. A UML-like figure would be nice to visualize it, but I don't know how to use one inside the wiki(yeah, shame on me). If you draw a package-diagram on a paper, you'll see what I mean.
+
+**Onion Layering**
+
+Most codebases use some level of layering. For example in DDD there are 3 basic layers, the Infrastructure, the Application and the Domain. The code structure is like an onion, where the core is the Domain, wrapped around by the Application layer, then the Infrastructure layer. The dependencies can only point inwards, so Infrastructure can depend on Application and Domain, the Application on Domain, and Domain on none of the others. About the benefits of this architectural style over the traditional layering you can read for example [here](http://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html). JPrinciple can force this, detecting violations. In case of violations are found, you'll see something like this in the console:
+
+-------------------------------
+org.someapp.infrastructure -->
+org.someapp.application-->
+org.someapp.domain-->
+-------------------------------
+
+Package org.someapp.infrastructure depends on org.someapp.application, which depends on org.someapp.domain, which depends on org.someapp.infrastructure , closing the circle.
+
+Stable Abstractions Principle
+
+Read about this [here](http://www.objectmentor.com/resources/articles/stability.pdf). The error report lists all the packages whose distance (the number in angular brackets) is greater than the predefined threshold, like
+
+org.amazon.customer[0.6666667]
+org.amazon.core[0.75]
+
+Stable Dependencies Principle
+
+Read about this on the [same link](http://www.objectmentor.com/resources/articles/stability.pdf) as the SAP-one. The error report lists all the dependencies, where a package depends on an other package of higher instability (the number in angular brackets), like
+
+org.amazon.customer[0.6666667] --> org.amazon.core[0.75] 
+
+**Average Component Dependency**
+
+This is a numeric value telling you that picking up an arbitrary package, how many packages in average it depends on. And symmetrically how many packages depend on it. In other words, if you do a change in a package, how many of the other packages will be affected in average. Obviously we want to keep it as low as possible, so changes would affect only small part of the code instead of rippling through the whole codebase. For more details read this. Principle can measure absolute ACD and relative ACD (rACD), which is the percentage-based version of ACD. E.g. 15% means an average package depends on the 15% of all packages in the codebase.
+
+**Vertical Slices**
+
+Vertical slices are similar to layering, but instead of being a horizontal partitioning, it is, as the name suggests, vertical. For a little demonstration let's assume, a bit unrealistically, that Amazon is one monolithic application. In this case it has to have a Customer Module, a Payment Module, an Order Module, and several others. There probably is a Core Module, too, containing shared parts of the other ones.
+
+
+CUSTOMER	
+ORDER	
+PAYMENT
+
+CORE
+
+All these sub-modules are present in all the layers of course, but should be quite independent of each other, meaning that dependencies between them should be few and far between, if any. In Principle you can define your vertical slices in a YAML file, explicitly defining what packages belong to a given sub-module and what dependencies are allowed between the  sub-modules.
+
+# Map submodules to packages 
+
+  subdmodule-definitions: 
+  
+    CORE: [domain.core]
+    CUSTOMER: [domain.customer,app.customer,infrastructure.customer]
+    ORDER: [domain.order,app.order,infrastructure.order]
+    PAYMENT: [domain.payment,app.payment,infrastructure.payment]
+
+# Define dependencies between submodules
+
+  subdmodule-dependencies: 
+
+    CORE: []
+    CUSTOMER: [CORE]
+    ORDER: [CORE]
+    PAYMENT: [CORE]
+    
+
+Under submodule-definitions the sub-modules are mapped to packages, and under submodule-dependencies we specified that all modules can depend on Core, but not on others. It's a very simple example, but conveys the general idea. So for example if in the code there is a dependency between classes
+
+org.amazon.app.customer.CustomerAccountManager --> org.amazon.domain.order.Order
+
+then you'll see this in the report:
+
+Invalid dependency: CUSTOMER ---> ORDER
+
+If the Payment Module doesn't actually have a dependency on Core Module (contrary to what's stated under submodule-dependencies), you'll see
+
+Missing dependency: PAYMENT---> CORE
+
+# How to use the plugin
+
+Simply put the following xml-snippet into the plugins section of your pom.xml.
+
+`<plugin>
+  <groupId>org.tindalos.principle</groupId>
+  <artifactid>principle</artifactid>
+  <version>0.18</version>
+  <configuration>
+    <!-- This should the root package of you project -->
+    <basePackage>org.myproject</basePackage>
+    <checks>
+      <!-- The package names (relative to the baseBackage). Only downward dependencies are allowed. -->
+      <layering>
+        <layers>
+          <!-- it should be without underscore!
+               the blog messes up if I write <param>, hence the underscore -->
+          <param>infrastructure</param> 
+          <param>app</param>
+          <param>domain</param>
+        </layers>
+        <!-- The build will break if the number of layering violations exceeds 2. -->
+        <violationsThreshold>2</violationsThreshold>
+      </layering>
+      <packageCoupling>
+        <!-- Acyclic Dependency Principle.The build will break if the number of cycles detected exceeds 4. -->
+        <adp>
+          <violationsThreshold>4</violationsThreshold>
+        </adp>
+        <!-- Stable Dependencies Principle.The build will break if the number of violations detected exceeds 5. -->
+        <sdp>
+          <violationsThreshold>5</violationsThreshold>
+        </sdp>
+        <!-- Stable Abstractions Principle. 'maxDistance' is the tolerance margin. 
+             The build will break if the number of packages with distance
+             greater than 'maxDistance' exceeds 5. -->
+        <sap>
+          <maxDistance>0.5</maxDistance>
+          <violationsThreshold>5</violationsThreshold>
+        </sap>
+        <!-- Relative Average Component Dependency. The build will break if the rACD > 15%. 
+             Instead of this
+             <acd>
+                <threshold>12</threshold>
+             </acd>
+             could be used, too. In that case 12 is not a percentage, but the absolute number. -->
+      <racd>
+        <threshold>0.15</threshold>
+      </racd>
+    </packageCoupling>
+    <!-- the vertical slices (sub-modules)-->
+    <submodulesBlueprint>
+      <!-- the relative path of the YAML file containing the definitions -->
+      <location>src/main/resources/principle_blueprint.yaml</location>
+      <!-- The build will break if the number of violations detected exceeds 0 -->
+      <violationsThreshold>0</violationsThreshold>
+    </submodulesBlueprint>
+  </checks>
+</configuration>
+<executions>
+  <execution>
+    <!-- specify here after which lifecycle-phase the plugin should be executed -->
+    <phase>compile</phase>
+    <goals>
+      <goal>check</goal>
+    </goals>
+  </execution>
+</executions>
+</plugin>`
