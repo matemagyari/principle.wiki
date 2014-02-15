@@ -89,7 +89,7 @@ Relative Average Component Dependency 35.23% ( of the allowed 20%)
 ```
 ## Vertical Slices Guard
 
-Vertical slices are similar to layering, but instead of being a horizontal (or in case of onion layering a concentric) partitioning, it is, as the name suggests, vertical (in case of onion layering cutting through the layers). For a little demonstration let's assume, a bit unrealistically, that Amazon is one monolithic application. In this case it has to have a Customer Module, a Payment Module, an Order Module, and several others. There probably is a Core Module, too, containing shared parts of the other ones.
+Vertical slices are similar to layering, but instead of being a horizontal (or in case of onion layering a concentric) partitioning, it is, as the name suggests, vertical (in case of onion layering cutting through the layers). For a little demonstration let's assume, a bit unrealistically, that Amazon is one monolithic application. In this case it has to have a _Customer Module_, a _Payment Module_, an _Order Module_, and several others. There probably is a _Core Module_, too, containing shared parts of the other ones. A simplified version of the architecture would look like this
 
 ```
 | CUSTOMER | ORDER | PAYMENT |	
@@ -97,7 +97,7 @@ Vertical slices are similar to layering, but instead of being a horizontal (or i
 |            CORE            |
 ```
 
-All these sub-modules are present in all the layers of course, but should be quite independent of each other, meaning that dependencies between them should be few and far between, if any (the exception is the _Core upon which all the others depend). In Principle you can define your vertical slices in a YAML file, explicitly defining what packages belong to a given sub-module and what dependencies are allowed between the  sub-modules.
+All these sub-modules are cutting through all the layers of course, but should be quite independent of each other, meaning that dependencies between them should be few and far between, if any (the exception is the _Core upon which all the others depend). In Principle you can define your vertical slices in a YAML file, explicitly defining what packages belong to a given sub-module and what dependencies are allowed between the  sub-modules.
 
 ```yaml
 # Map submodules to packages 
@@ -119,9 +119,7 @@ All these sub-modules are present in all the layers of course, but should be qui
     PAYMENT: [CORE]
 ```    
 
-Under submodule-definitions the sub-modules are mapped to packages, and under submodule-dependencies we specified that all modules can depend on Core, but not on others. It's a very simple example, but conveys the general idea. So for example if in the code there is a dependency between classes
-
-org.amazon.app.customer.CustomerAccountManager --> org.amazon.domain.order.Order
+Under submodule-definitions the sub-modules are mapped to packages, and under submodule-dependencies we specified that all modules can depend on Core, but not on others. It's a very simple example, but conveys the general idea. So for example if in the code there is a dependency between classes _org.amazon.app.customer.CustomerAccountManager --> org.amazon.domain.order.Order_
 
 then you'll see this in the report:
 
@@ -207,3 +205,8 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
 ```
 
 The current version of principle is 0.24.
+
+# Contact
+
+Mate Magyari
+email: mate.magyari@gmail.com
