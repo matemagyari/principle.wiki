@@ -70,7 +70,7 @@ PAYMENT
 CORE
 
 All these sub-modules are present in all the layers of course, but should be quite independent of each other, meaning that dependencies between them should be few and far between, if any. In Principle you can define your vertical slices in a YAML file, explicitly defining what packages belong to a given sub-module and what dependencies are allowed between the  sub-modules.
-'''
+```
 # Map submodules to packages 
 
   subdmodule-definitions: 
@@ -88,7 +88,7 @@ All these sub-modules are present in all the layers of course, but should be qui
     CUSTOMER: [CORE]
     ORDER: [CORE]
     PAYMENT: [CORE]
-'''    
+```    
 
 Under submodule-definitions the sub-modules are mapped to packages, and under submodule-dependencies we specified that all modules can depend on Core, but not on others. It's a very simple example, but conveys the general idea. So for example if in the code there is a dependency between classes
 
@@ -106,7 +106,8 @@ Missing dependency: PAYMENT---> CORE
 
 Simply put the following xml-snippet into the plugins section of your pom.xml.
 
-```<plugin>
+```xml
+<plugin>
   <groupId>org.tindalos.principle</groupId>
   <artifactid>principle</artifactid>
   <version>0.18</version>
@@ -170,4 +171,5 @@ Simply put the following xml-snippet into the plugins section of your pom.xml.
     </goals>
   </execution>
 </executions>
-</plugin>```
+</plugin>
+```
