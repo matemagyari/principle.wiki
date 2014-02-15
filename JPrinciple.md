@@ -208,5 +208,4 @@ The current version of principle is 0.24.
 
 # Contact
 
-Mate Magyari
-email: mate.magyari@gmail.com
+Developer: Mate Magyari, Email: mate.magyari@gmail.com
