@@ -63,11 +63,9 @@ This is a numeric value telling you that picking up an arbitrary package, how ma
 Vertical slices are similar to layering, but instead of being a horizontal partitioning, it is, as the name suggests, vertical. For a little demonstration let's assume, a bit unrealistically, that Amazon is one monolithic application. In this case it has to have a Customer Module, a Payment Module, an Order Module, and several others. There probably is a Core Module, too, containing shared parts of the other ones.
 
 
-CUSTOMER	
-ORDER	
-PAYMENT
-
-CORE
+| CUSTOMER | ORDER | PAYMENT |	
+------------------------------
+|            CORE            |
 
 All these sub-modules are present in all the layers of course, but should be quite independent of each other, meaning that dependencies between them should be few and far between, if any. In Principle you can define your vertical slices in a YAML file, explicitly defining what packages belong to a given sub-module and what dependencies are allowed between the  sub-modules.
 
@@ -105,7 +103,7 @@ Missing dependency: PAYMENT---> CORE
 
 # How to use the plugin
 
-Simply put the following xml-snippet into the plugins section of your pom.xml.
+Simply put the following xml-snippet into the plugins section of your pom.xml. Keep in mind that you only have to define guards that you actually need.
 
 ```xml
 <plugin>
