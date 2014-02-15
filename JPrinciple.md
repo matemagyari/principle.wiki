@@ -70,7 +70,8 @@ PAYMENT
 CORE
 
 All these sub-modules are present in all the layers of course, but should be quite independent of each other, meaning that dependencies between them should be few and far between, if any. In Principle you can define your vertical slices in a YAML file, explicitly defining what packages belong to a given sub-module and what dependencies are allowed between the  sub-modules.
-```
+
+```yaml
 # Map submodules to packages 
 
   subdmodule-definitions: 
