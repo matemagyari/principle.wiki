@@ -33,11 +33,13 @@ org.sampleapp.app.impl
 
 Most codebases use some level of layering. For example in DDD there are 3 basic layers, the Infrastructure, the Application and the Domain. The code structure is like an onion, where the core is the Domain, wrapped around by the Application layer, then the Infrastructure layer. The dependencies can only point inwards, so Infrastructure can depend on Application and Domain, the Application on Domain, and Domain on none of the others. About the benefits of this architectural style over the traditional layering you can read for example [here](http://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html). JPrinciple can force this, detecting violations. In case of violations are found, you'll see something like this in the console:
 
+```
 -------------------------------
 org.someapp.infrastructure -->
 org.someapp.application-->
 org.someapp.domain-->
 -------------------------------
+```
 
 Package org.someapp.infrastructure depends on org.someapp.application, which depends on org.someapp.domain, which depends on org.someapp.infrastructure , closing the circle.
 
@@ -45,14 +47,18 @@ Stable Abstractions Principle Guard
 
 Read about this [here](http://www.objectmentor.com/resources/articles/stability.pdf). The error report lists all the packages whose distance (the number in angular brackets) is greater than the predefined threshold, like
 
+```
 org.amazon.customer[0.6666667]
 org.amazon.core[0.75]
+```
 
 Stable Dependencies Principle Guard
 
 Read about this on the [same link](http://www.objectmentor.com/resources/articles/stability.pdf) as the SAP-one. The error report lists all the dependencies, where a package depends on an other package of higher instability (the number in angular brackets), like
 
+```
 org.amazon.customer[0.6666667] --> org.amazon.core[0.75] 
+```
 
 **Average Component Dependency Guard**
 
@@ -62,10 +68,11 @@ This is a numeric value telling you that picking up an arbitrary package, how ma
 
 Vertical slices are similar to layering, but instead of being a horizontal partitioning, it is, as the name suggests, vertical. For a little demonstration let's assume, a bit unrealistically, that Amazon is one monolithic application. In this case it has to have a Customer Module, a Payment Module, an Order Module, and several others. There probably is a Core Module, too, containing shared parts of the other ones.
 
-
+```
 | CUSTOMER | ORDER | PAYMENT |	
 | -------------------------- |
 |            CORE            |
+```
 
 All these sub-modules are present in all the layers of course, but should be quite independent of each other, meaning that dependencies between them should be few and far between, if any. In Principle you can define your vertical slices in a YAML file, explicitly defining what packages belong to a given sub-module and what dependencies are allowed between the  sub-modules.
 
@@ -95,11 +102,11 @@ org.amazon.app.customer.CustomerAccountManager --> org.amazon.domain.order.Order
 
 then you'll see this in the report:
 
-Invalid dependency: CUSTOMER ---> ORDER
+`Invalid dependency: CUSTOMER ---> ORDER`
 
 If the Payment Module doesn't actually have a dependency on Core Module (contrary to what's stated under submodule-dependencies), you'll see
 
-Missing dependency: PAYMENT---> CORE
+`Missing dependency: PAYMENT---> CORE`
 
 # How to use the plugin
 
