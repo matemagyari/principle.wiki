@@ -1,6 +1,6 @@
 Be aware, Just a draft! 
 
-# On the importance of constraints
+### On the importance of constraints
 It's a natural phenomena that as a code base grows, the level of quality becomes harder and harder to uphold, simply because the ever increasing complexity outgrows the developers' capability to keep up with it. Code analysers have been born for easing the burden on the developers and highlight the problems with the code. A common experience though, that even the best tools are useless if the developers can ignore them. But an analyser built into the build process, so it can break it, much like CI servers do it if tests fail or coverage drops, is an unignorable way to enforce good practices and keep the level of quality constantly high from the start.
 
 # Introduction
@@ -33,13 +33,15 @@ org.sampleapp.domain.core
 org.sampleapp.app.impl
 ```
 
-, but on a coarser-grained level there actually is between 
-```org.sampleapp.app <----> org.sampleapp.domain```
+But on a coarser-grained level there actually is between 
+```
+org.sampleapp.app <----> org.sampleapp.domain
+```
 A UML-like figure would be nice to visualize it, but I don't know how to use one inside the wiki(yeah, shame on me). If you draw a package-diagram on a paper, you'll see what I mean.
 
 **Onion Layering Guard**
 
-Most codebases use some level of layering. For example in DDD there are 3 basic layers, the Infrastructure, the Application and the Domain. The code structure is like an onion, where the core is the Domain, wrapped around by the Application layer, then the Infrastructure layer. The dependencies can only point inwards, so Infrastructure can depend on Application and Domain, the Application on Domain, and Domain on none of the others. About the benefits of this architectural style over the traditional layering you can read for example [here](http://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html). JPrinciple can force this, detecting violations. In case of violations are found, you'll see something like this in the console:
+Most codebases use some level of layering. For example in DDD there are 3 basic layers, the Infrastructure, the Application and the Domain. The code structure is like an onion, where the core is the Domain, wrapped around by the Application layer, then the Infrastructure layer. The dependencies can only point inwards, so Infrastructure can depend on Application and Domain, the Application on Domain, and Domain on none of the others. About the benefits of this architectural style over the traditional layering you can read for example [here](http://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html). JPrinciple can force this style of layering, detecting deviations from it. In case of deviations are found, you'll see something like this in the console:
 
 ```
 -------------------------------
