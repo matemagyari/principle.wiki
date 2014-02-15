@@ -106,7 +106,7 @@ Missing dependency: PAYMENT---> CORE
 
 Simply put the following xml-snippet into the plugins section of your pom.xml.
 
-`<plugin>
+```<plugin>
   <groupId>org.tindalos.principle</groupId>
   <artifactid>principle</artifactid>
   <version>0.18</version>
@@ -170,4 +170,4 @@ Simply put the following xml-snippet into the plugins section of your pom.xml.
     </goals>
   </execution>
 </executions>
-</plugin>`
+</plugin>```
