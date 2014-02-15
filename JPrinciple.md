@@ -1,5 +1,3 @@
-Be aware, Just a draft! 
-
 ### On the importance of constraints
 It's a natural phenomena that as a code base grows, the level of quality becomes harder and harder to uphold, simply because the ever increasing complexity outgrows the developers' capability to keep up with it. Code analysers have been born for easing the burden on the developers and highlight the problems with the code. A common experience though, that even the best tools are useless if the developers can ignore them. But an analyser built into the build process, so it can break it, much like CI servers do it if tests fail or coverage drops, is an unignorable way to enforce good practices and keep the level of quality constantly high from the start.
 
