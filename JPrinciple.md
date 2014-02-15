@@ -16,7 +16,7 @@ In JPrinciple you can set up _guards_ that can detect violations against OO prin
 
 # Guards
 
-**Acyclic Dependency Principle Guard**
+## Acyclic Dependency Principle Guard
 
 Cyclic dependencies yields entangled code bases that are difficult to maintain and extend. You can find in-depth material about it [here](http://stan4j.com/advanced/acyclic-dependencies-principle.html) or [here](http://www.objectmentor.com/resources/articles/granularity.pdf). JDepend, the well-known tool JPrinciple is largely based on, can detect some limited forms of cycles. It can only detect direct dependency cycles (not transitive ones), and can't detect cycles between larger blocks. Let me try to explain. Let's assume the following dependency chain
 
@@ -39,7 +39,7 @@ org.sampleapp.app <----> org.sampleapp.domain
 ```
 A UML-like figure would be nice to visualize it, but I don't know how to use one inside the wiki(yeah, shame on me). If you draw a package-diagram on a paper, you'll see what I mean.
 
-**Onion Layering Guard**
+## Onion Layering Guard
 
 Most codebases use some level of layering. For example in DDD there are 3 basic layers, the Infrastructure, the Application and the Domain. The code structure is like an onion, where the core is the Domain, wrapped around by the Application layer, then the Infrastructure layer. The dependencies can only point inwards, so Infrastructure can depend on Application and Domain, the Application on Domain, and Domain on none of the others. About the benefits of this architectural style over the traditional layering you can read for example [here](http://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html). JPrinciple can force this style of layering, detecting deviations from it. In case of deviations are found, you'll see something like this in the console:
 
@@ -53,7 +53,7 @@ org.someapp.domain-->
 
 Package _org.someapp.infrastructure_ depends on _org.someapp.application_, which depends on _org.someapp.domain_, which depends on _org.someapp.infrastructure_ , closing the circle.
 
-Stable Abstractions Principle Guard
+## Stable Abstractions Principle Guard
 
 Read about this [here](http://www.objectmentor.com/resources/articles/stability.pdf). The error report lists all the packages whose distance (the number in angular brackets) is greater than the predefined threshold, like
 
@@ -62,7 +62,7 @@ org.amazon.customer[0.6666667]
 org.amazon.core[0.75]
 ```
 
-Stable Dependencies Principle Guard
+## Stable Dependencies Principle Guard
 
 Read about this on the [same link](http://www.objectmentor.com/resources/articles/stability.pdf) as the SAP-one. The error report lists all the dependencies, where a package depends on an other package of higher instability (the number in angular brackets), like
 
@@ -70,11 +70,11 @@ Read about this on the [same link](http://www.objectmentor.com/resources/article
 org.amazon.customer[0.6666667] --> org.amazon.core[0.75] 
 ```
 
-**Average Component Dependency Guard**
+## Average Component Dependency Guard
 
 This is a numeric value telling you that picking up an arbitrary package, how many packages in average it depends on. And symmetrically how many packages depend on it. In other words, if you do a change in a package, how many of the other packages will be affected in average. Obviously we want to keep it as low as possible, so changes would affect only small part of the code instead of rippling through the whole codebase. For more details read this. Principle can measure absolute ACD and relative ACD (rACD), which is the percentage-based version of ACD. E.g. 15% means an average package depends on the 15% of all packages in the codebase.
 
-**Vertical Slices Guard**
+## Vertical Slices Guard
 
 Vertical slices are similar to layering, but instead of being a horizontal partitioning, it is, as the name suggests, vertical. For a little demonstration let's assume, a bit unrealistically, that Amazon is one monolithic application. In this case it has to have a Customer Module, a Payment Module, an Order Module, and several others. There probably is a Core Module, too, containing shared parts of the other ones.
 
