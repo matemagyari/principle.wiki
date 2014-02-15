@@ -137,7 +137,7 @@ If the Payment Module doesn't actually have a dependency on Core Module (contrar
 
 # How to use the plugin
 
-Simply put the following xml-snippet into the plugins section of your pom.xml. Keep in mind that you only have to define guards that you actually need.
+Simply put the following xml-snippet into the plugins section of your pom.xml. Keep in mind that you only need to define guards that you actually want to use.
 
 ```xml
 <plugin>
@@ -151,8 +151,6 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
       <!-- The package names (relative to the baseBackage). Only downward dependencies are allowed. -->
       <layering>
         <layers>
-          <!-- it should be without underscore!
-               the blog messes up if I write <param>, hence the underscore -->
           <param>infrastructure</param> 
           <param>app</param>
           <param>domain</param>
@@ -160,6 +158,7 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
         <!-- The build will break if the number of layering violations exceeds 2. -->
         <violationsThreshold>2</violationsThreshold>
       </layering>
+      <!-- Some Guards are grouped under 'packageCoupling'--> 
       <packageCoupling>
         <!-- Acyclic Dependency Principle.The build will break if the number of cycles detected exceeds 4. -->
         <adp>
