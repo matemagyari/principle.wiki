@@ -1,16 +1,18 @@
 Be aware, Just a draft! 
 
+# On the importance of constraints
+It's a natural phenomena that as a code base grows, the level of quality becomes harder and harder to uphold, simply because the ever increasing complexity outgrows the developers' capability to keep up with it. Code analysers have been born for easing the burden on the developers and highlight the problems with the code. A common experience though, that even the best tools are useless if the developers can ignore them. But an analyser built into the build process, so it can break it, much like CI servers do it if tests fail or coverage drops, is an unignorable way to enforce good practices and keep the level of quality constantly high from the start.
+
 # Introduction
+JPrinciple is a lightweight static code analyzer written in Scala for Java/Scala projects in a form of a Maven plugin. It runs the analysis during the build process, logs the results and even breaks the build if the predefined allowed number of violations is exceeded, enforcing discipline on the developer and ensuring that the code quality never drops.
 
-JPrinciple is a lightweight static code analyzer for Java/Scala projects in a form of a Maven plugin. It runs the analysis during the build process, logs the results and even breaks the build if the predefined allowed number of violations is exceeded, enforcing discipline on the developer and ensuring that the code quality never drops.
-
-In JPrinciple you can set up _guards_ that can detect violations against OO principles, developer-imposed code-structuring rules, and exceeds of developer-defined thresholds of code quality metrics. JPrinciple currently supports the following
+In JPrinciple you can set up _guards_ that can detect violations against OO principles, developer-imposed code-structuring rules, and exceeds of developer-defined thresholds of code quality metrics. JPrinciple currently supports _guards_ to _watch out_ for the following
 * Onion Layering 
 * Acyclic Dependency Principle
 * Stable Abstractions Principle
 * Stable Dependencies Principle
 * boundaries of Vertical slices
-* measuring Average Component Dependency
+* low Average Component Dependency
 
 # Guards
 
@@ -18,16 +20,22 @@ In JPrinciple you can set up _guards_ that can detect violations against OO prin
 
 Cyclic dependencies yields entangled code bases that are difficult to maintain and extend. You can find in-depth material about it [here](http://stan4j.com/advanced/acyclic-dependencies-principle.html) or [here](http://www.objectmentor.com/resources/articles/granularity.pdf). JDepend, the well-known tool JPrinciple is largely based on, can detect some limited forms of cycles. It can only detect direct dependency cycles (not transitive ones), and can't detect cycles between larger blocks. Let me try to explain. Let's assume the following dependency chain
 
+```
 org.sampleapp.app.client.GameListProvider ---> org.sampleapp.domain.game.GameRepository ---> org.sampleapp.domain.core.Event ---> org.sampleapp.app.impl.SomeAssembler
+```
 
-There is no obvious dependency cycle between the packages in question here
+There is no direct nor transitive dependency cycle between the packages on the end level here
 
+```
 org.sampleapp.app.client
 org.sampleapp.domain.game
 org.sampleapp.domain.core
 org.sampleapp.app.impl
+```
 
-, but on a coarser-grained level there actually is between org.sampleapp.app <----> org.sampleapp.domain. A UML-like figure would be nice to visualize it, but I don't know how to use one inside the wiki(yeah, shame on me). If you draw a package-diagram on a paper, you'll see what I mean.
+, but on a coarser-grained level there actually is between 
+```org.sampleapp.app <----> org.sampleapp.domain```
+A UML-like figure would be nice to visualize it, but I don't know how to use one inside the wiki(yeah, shame on me). If you draw a package-diagram on a paper, you'll see what I mean.
 
 **Onion Layering Guard**
 
@@ -41,7 +49,7 @@ org.someapp.domain-->
 -------------------------------
 ```
 
-Package org.someapp.infrastructure depends on org.someapp.application, which depends on org.someapp.domain, which depends on org.someapp.infrastructure , closing the circle.
+Package _org.someapp.infrastructure_ depends on _org.someapp.application_, which depends on _org.someapp.domain_, which depends on _org.someapp.infrastructure_ , closing the circle.
 
 Stable Abstractions Principle Guard
 
@@ -116,7 +124,7 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
 <plugin>
   <groupId>org.tindalos.principle</groupId>
   <artifactid>principle</artifactid>
-  <version>0.18</version>
+  <version>0.24</version>
   <configuration>
     <!-- This should the root package of you project -->
     <basePackage>org.myproject</basePackage>
@@ -179,3 +187,5 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
 </executions>
 </plugin>
 ```
+
+The current version of principle is 0.24.
