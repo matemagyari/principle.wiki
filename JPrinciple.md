@@ -131,6 +131,10 @@ If the Payment Module doesn't actually have a dependency on Core Module (contrar
 
 `Missing dependency: PAYMENT---> CORE`
 
+## Third party Guard
+
+To be filled...
+
 # How to use the plugin
 
 Simply put the following xml-snippet into the plugins section of your pom.xml. Keep in mind that you only need to define guards that you actually want to use. Guards are defined under the 'check' section. Similar ones (SDP, SAP, ADP, ACD) are grouped.
