@@ -10,6 +10,7 @@ In JPrinciple you can set up _guards_ that can detect violations against OO prin
 * Stable Abstractions Principle
 * Stable Dependencies Principle
 * boundaries of Vertical slices
+* boundaries of the use of third-party libraries
 * low Average Component Dependency
 
 # Guards
