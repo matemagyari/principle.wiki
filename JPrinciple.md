@@ -193,15 +193,10 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
           <maxDistance>0.5</maxDistance>
           <violationsThreshold>5</violationsThreshold>
         </sap>
-        <!-- Relative Average Component Dependency. The build will break if the rACD > 15%. 
-             Instead of this
-             <acd>
-                <threshold>12</threshold>
-             </acd>
-             could be used, too. In that case 12 is not a percentage, but the absolute number. -->
-      <racd>
-        <threshold>0.15</threshold>
-      </racd>
+        <!-- Relative Average Component Dependency. The build will break if the rACD > 15%. -->
+        <racd>
+           <threshold>0.15</threshold>
+        </racd>
     </packageCoupling>
     <!-- the vertical slices (sub-modules)-->
     <submodulesBlueprint>
