@@ -4,7 +4,7 @@ It's a natural phenomena that as a code base grows, the level of quality becomes
 # Introduction
 JPrinciple is a lightweight static code analyzer written in Scala for Java/Scala projects in a form of a Maven plugin. It runs the analysis during the build process, logs the results and even breaks the build if the predefined allowed number of violations is exceeded, enforcing discipline on the developer and ensuring that the code quality never drops.
 
-In JPrinciple you can set up _guards_ that can detect violations against OO principles, developer-imposed code-structuring rules, and exceeds of developer-defined thresholds of code quality metrics. JPrinciple currently supports _guards_ to _watch out_ for the following
+In JPrinciple you can set up _guards_ that can detect violations against OO principles, developer-imposed code-structuring rules, and can break the build process if those violations exceed the developer-defined thresholds. JPrinciple currently supports _guards_ to _watch out_ for the following
 * Onion Layering 
 * Acyclic Dependency Principle
 * Stable Abstractions Principle
