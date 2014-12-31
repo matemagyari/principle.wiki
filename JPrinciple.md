@@ -86,7 +86,7 @@ Component Dependency Metrics
 Average Component Dependency 8.92
 Relative Average Component Dependency 35.23% ( of the allowed 20%)
 ```
-## Vertical Slices Guard
+## Modularity Guard
 
 Vertical slices are similar to layering, but instead of being a horizontal (or in case of onion layering a concentric) partitioning, it is, as the name suggests, vertical (in case of onion layering cutting through the layers). For a little demonstration let's assume, a bit unrealistically, that Amazon is one monolithic application. In this case it has to have a _Customer Module_, a _Payment Module_, an _Order Module_, and several others. There probably is a _Core Module_, too, containing shared parts of the other ones. A simplified version of the architecture would look like this
 
