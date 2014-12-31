@@ -224,7 +224,7 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
 </plugin>
 ```
 
-The current version of principle is 0.24.
+The current version of principle is 0.26.
 
 # Contact
 
