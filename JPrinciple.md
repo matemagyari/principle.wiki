@@ -38,7 +38,7 @@ But on a coarser-grained level there actually is between
 ```
 org.sampleapp.app <----> org.sampleapp.domain
 ```
-A UML-like figure would be nice to visualize it, but I don't know how to use one inside the wiki(yeah, shame on me). If you draw a package-diagram on a paper, you'll see what I mean.
+A UML-like figure would be nice to visualize it, but I don't know how to use one inside the wiki (yeah, shame on me). If you draw a package-diagram on a paper, you'll see what I mean.
 
 ## Onion Layering Guard
 
