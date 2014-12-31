@@ -134,7 +134,7 @@ If the Payment Module doesn't actually have a dependency on Core Module (contrar
 
 ## Third party Guard
 
-To be filled...
+This guard enables the developer to constrain access to third party libraries to designated parts of the code. The developer can specify which libraries she allows access to in which layer. All the layers above the specified one can use those libraries of course, but nothing under it. The visual idea behind it is that your code is a castle with multiple circles of defending walls around it. You let foreign troops leaking into your territory only until certain walls. Different troops can have different privileges, one (org.yaml) can only set up his tent inside the outmost wall (Infrastructure), the other (org.apache.commons) is allowed to enter the inner sanctum (Domain).
 
 # How to use the plugin
 
@@ -159,6 +159,25 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
         <!-- The build will break if the number of layering violations exceeds 2. -->
         <violationsThreshold>2</violationsThreshold>
       </layering>
+      <thirdParty>
+        <barriers>
+          <barrier>
+             <layer>infrastructure</layer>
+             <components>org.apache.camel,com.mongodb,gamesys</components>
+          </barrier>
+          <barrier>
+             <layer>app</layer>
+             <components>org.quartz</components>
+          </barrier>
+          <barrier>
+             <layer>domain</layer>
+             <components>com.google.common,org.joda.time,org.slf4j,
+                  gamesys.poker.commons.infrastructure.locking
+             </components>
+          </barrier>
+        </barriers>
+        <violationsThreshold>0</violationsThreshold>
+      </thirdParty>
       <!-- Some Guards are grouped under 'packageCoupling'--> 
       <packageCoupling>
         <!-- Acyclic Dependency Principle.The build will break if the number of cycles detected exceeds 4. -->
