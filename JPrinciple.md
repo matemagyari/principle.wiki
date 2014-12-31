@@ -144,7 +144,7 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
 <plugin>
   <groupId>org.tindalos.principle</groupId>
   <artifactid>principle</artifactid>
-  <version>0.24</version>
+  <version>0.26</version>
   <configuration>
     <!-- This should the root package of you project -->
     <basePackage>org.myproject</basePackage>
