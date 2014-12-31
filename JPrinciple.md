@@ -163,7 +163,7 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
         <barriers>
           <barrier>
              <layer>infrastructure</layer>
-             <components>org.apache.camel,com.mongodb,gamesys</components>
+             <components>org.apache.camel,com.mongodb</components>
           </barrier>
           <barrier>
              <layer>app</layer>
@@ -171,9 +171,7 @@ Simply put the following xml-snippet into the plugins section of your pom.xml. K
           </barrier>
           <barrier>
              <layer>domain</layer>
-             <components>com.google.common,org.joda.time,org.slf4j,
-                  gamesys.poker.commons.infrastructure.locking
-             </components>
+             <components>com.google.common,org.joda.time,org.slf4j</components>
           </barrier>
         </barriers>
         <violationsThreshold>0</violationsThreshold>
